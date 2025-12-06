@@ -1,0 +1,53 @@
+<script>
+    function loadCart() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        const ordersContainer = document.getElementById("orders-container");
+
+        if (cart.length === 0) {
+            document.getElementById("cancel-message").style.display = "block";
+            return;
+        }
+
+        cart.forEach((item, index) => {
+            // Create a new order element
+            let orderDiv = document.createElement("div");
+            orderDiv.classList.add("order");
+            orderDiv.id = `order${index}`;
+
+            orderDiv.innerHTML = `
+                <img src="${item.image}" style="width:150px;height:150px" alt="${item.name}" class="product-image">
+                <div class="product-summary">
+                    <h2>${item.name}</h2>
+                    <p>Price: ${item.price}</p>
+                    <p>Quantity: 1</p>
+                </div>
+                <button class="cancel-btn" onclick="cancelOrder('order${index}')">Cancel</button>
+            `;
+
+            ordersContainer.appendChild(orderDiv);
+        });
+    }
+
+    function cancelOrder(orderId) {
+        var order = document.getElementById(orderId);
+        order.remove();
+
+        // Update the cart in localStorage
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart = cart.filter((_, index) => `order${index}` !== orderId);
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        // Check if the cart is empty
+        var remainingOrders = document.getElementsByClassName('order').length;
+        if (remainingOrders === 0) {
+            document.getElementById("cancel-message").style.display = "block";
+        }
+    }
+
+    // Load the cart items on page load
+    window.onload = loadCart;
+</script>
+
+<div id="orders-container"></div>
+<p id="cancel-message" class="para" style="display: none;">NO ORDER PLACED YET</p>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Orders</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Order Management</h1>
+        
+        <!-- Order Filter Section -->
+        <div class="filter-section">
+            <label for="statusFilter">Order Status:</label>
+            <select id="statusFilter">
+                <option value="all">All</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="canceled">Canceled</option>
+            </select>
+            <button onclick="filterOrders()">Filter</button>
+        </div>
+        
+        <!-- Orders Table -->
+        <table class="orders-table">
+        <table>
+         <thead>
+            <tr>
+                    <th>Order ID</th>
+                    <th>Customer Name</th>
+                    <th>Product Name</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date Ordered</th>
+                    <th>Actions</th>
+            </tr>
+         </thead>
+        </table>
+            <tbody>
+                <!-- Dynamic rows of orders -->
+                <tr>
+                    <td>12345</td>
+                    <td>John Doe</td>
+                    <td>Product 1</td>
+                    <td>2</td>
+                    <td>$15.00</td>
+                    <td>$30.00</td>
+                    <td><span class="status pending">Pending</span></td>
+                    <td>2024-11-01</td>
+                    <td>
+                        <button onclick="viewOrderDetails(12345)">View</button>
+                        <button onclick="updateOrderStatus(12345)">Update Status</button>
+                        <button onclick="deleteOrder(12345)">Delete</button>
+                    </td>
+                </tr>
+                <!-- Add more orders here dynamically from the server/database -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function filterOrders() {
+            const status = document.getElementById('statusFilter').value;
+            // Add code to filter orders based on selected status
+        }
+
+        function viewOrderDetails(orderId) {
+            // Redirect or open modal to view detailed order information
+            alert('View details for Order ID: ' + orderId);
+        }
+
+        function updateOrderStatus(orderId) {
+            // Open a dialog or dropdown to change order status
+            alert('Update status for Order ID: ' + orderId);
+        }
+
+        function deleteOrder(orderId) {
+            // Confirm and delete order from the database
+            if (confirm('Are you sure you want to delete Order ID: ' + orderId + '?')) {
+                alert('Order ID: ' + orderId + ' deleted');
+            }
+        }
+    </script>
+</body>
+</html>
